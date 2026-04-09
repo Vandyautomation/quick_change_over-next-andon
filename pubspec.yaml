@@ -43,7 +43,7 @@ dependencies:
   mqtt_client: ^10.5.1
   path_provider: ^2.1.5
   retry: ^3.1.2
-  sentry_flutter: ^7.10.1
+  sentry_flutter: ^8.14.2
   table_calendar: ^3.0.9
   velocity_x: ^4.1.0
   nfc_manager: ^3.5.0
