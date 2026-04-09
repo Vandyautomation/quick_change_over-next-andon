@@ -1,0 +1,34 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+// Workaround for older Android plugins (e.g. webview_flutter_android old versions)
+// that don't declare `namespace` yet, which AGP 8 requires.
+subprojects { project ->
+    project.plugins.whenPluginAdded { plugin ->
+        if (plugin.class.name == 'com.android.build.gradle.LibraryPlugin' &&
+                project.hasProperty('android')) {
+            def androidExt = project.android
+            if (androidExt.hasProperty('namespace') &&
+                    (androidExt.namespace == null ||
+                            androidExt.namespace.toString().trim().isEmpty())) {
+                androidExt.namespace = project.group.toString()
+            }
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

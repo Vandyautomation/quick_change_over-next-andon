@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "954774304677",
+    "project_id": "quick-change-over",
+    "storage_bucket": "quick-change-over.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:954774304677:android:6e6da936b2b5b748c85a4c",
+        "android_client_info": {
+          "package_name": "com.sunnahindie.quickchangeover"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQjTDByVexfqpYdWVFxAQYoP3F0Q2kR7o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
