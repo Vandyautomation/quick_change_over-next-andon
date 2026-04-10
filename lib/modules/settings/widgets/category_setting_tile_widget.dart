@@ -165,7 +165,7 @@ class _CategorySettingTile extends HookWidget {
                 hint: ''),
             16.heightBox,
             DropdownButtonFormField(
-              value: (state.role.id == -1) ? null : state.role,
+              initialValue: (state.role.id == -1) ? null : state.role,
               items: roles.map((Role role) {
                 return DropdownMenuItem<Role>(
                   value: role,
@@ -208,7 +208,7 @@ class _CategorySettingTile extends HookWidget {
               Switch(
                   value: state.isPreparation,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  activeColor: CustomColor.blue400,
+                  activeThumbColor: CustomColor.blue400,
                   activeTrackColor: CustomColor.blue50,
                   onChanged: (val) {
                     if (val) {
@@ -223,7 +223,7 @@ class _CategorySettingTile extends HookWidget {
             ]),
             state.isPreparation
                 ? DropdownButtonFormField(
-                    value: cubit.state.daysDuration,
+                    initialValue: cubit.state.daysDuration,
                     items: <int>[1, 2, 3].map((int role) {
                       return DropdownMenuItem<int>(
                         value: role,

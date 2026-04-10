@@ -33,23 +33,23 @@ class _DetailHeadWidget extends StatelessWidget {
 
     switch (task.status) {
       case 'planned':
-        status = 'Belum dimulai';
+        status = 'Not started';
         statusColor = CustomColor.neutral800;
         break;
       case 'started':
-        status = 'Sedang berlangsung';
+        status = 'In progress';
         statusColor = CustomColor.primary;
         break;
       case 'finished':
-        status = 'Telah selesai';
+        status = 'Finished';
         statusColor = CustomColor.neutral500;
         break;
       case 'cancelled':
-        status = 'Dibatalkan';
+        status = 'Cancelled';
         statusColor = CustomColor.error400;
         break;
       default:
-        status = 'Belum dimulai';
+        status = 'Not started';
         statusColor = CustomColor.neutral800;
     }
 

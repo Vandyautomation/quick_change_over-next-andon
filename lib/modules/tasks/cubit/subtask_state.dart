@@ -10,7 +10,7 @@ extension SubtaskStatusX on SubtaskStatus {
 }
 
 final class SubtaskState extends Equatable {
-  SubtaskState({
+  const SubtaskState({
     this.status = SubtaskStatus.initial,
   });
 

@@ -19,7 +19,7 @@ class AddTaskCubit extends Cubit<AddTaskState> {
         machineId: state.machine,
         categoryId: state.category,
         date: '${state.date} ${state.time}',
-        pro: state.pro ?? 'Naik Turun Cetakan',
+        pro: state.pro ?? 'Ups and Downs of Printing',
       );
 
       if (response.statusCode == 200) {
@@ -28,10 +28,10 @@ class AddTaskCubit extends Cubit<AddTaskState> {
         String err = response.message as String;
         if (err.contains('The start at must be a date')) {
           CustomToast.showToastError(
-              'Pastikan waktu yang dipilih tidak kurang dari saat ini');
+              'Make sure the selected time is not earlier than the current time.');
         } else {
           CustomToast.showToastError(
-              'Terjadi kesalahan, mohon periksa data yang anda masukkan atau coba beberapa saat lagi');
+              'An error occurred, please check the data you entered or try again later');
         }
         emit(state.copyWith(status: AddTaskStatus.failed));
       }
@@ -59,10 +59,10 @@ class AddTaskCubit extends Cubit<AddTaskState> {
         String err = response.message as String;
         if (err.contains('The start at must be a date')) {
           CustomToast.showToastError(
-              'Pastikan waktu yang dipilih tidak kurang dari saat ini');
+              'Make sure the selected time is not earlier than the current time.');
         } else {
           CustomToast.showToastError(
-              'Terjadi kesalahan, mohon periksa data yang anda masukkan atau coba beberapa saat lagi');
+              'An error occurred, please check the data you entered or try again later');
         }
         emit(state.copyWith(status: AddTaskStatus.failed));
       }

@@ -18,12 +18,12 @@ class OnEmptyWidget extends StatelessWidget {
           height: 130,
         ),
         12.heightBox,
-        (title ?? 'Kami tidak dapat menemukan yang anda cari')
+        (title ?? 'We couldn’t find what you are looking for.')
             .text
             .textStyle(CustomTextStyle.titleMedium)
             .make(),
         12.heightBox,
-        (message ?? 'Terjadi kesalahan, mohon coba beberapa saat lagi')
+        (message ?? 'An error occurred, please try again later')
             .text
             .textStyle(CustomTextStyle.bodyMedium)
             .align(TextAlign.center)

@@ -60,7 +60,7 @@ class _CustomBottomNavigationBar extends StatelessWidget {
                     .height(40)
                     .withRounded(value: 40)
                     .make(),
-                'Beranda'
+                'Home'
                     .text
                     .textStyle(CustomTextStyle.bodySmall)
                     .color(selectedIndex == 0
@@ -91,7 +91,7 @@ class _CustomBottomNavigationBar extends StatelessWidget {
                     .height(40)
                     .withRounded(value: 40)
                     .make(),
-                'Task baru'
+                'New Task'
                     .text
                     .textStyle(CustomTextStyle.bodySmall)
                     .color(selectedIndex == 1
@@ -122,7 +122,7 @@ class _CustomBottomNavigationBar extends StatelessWidget {
                     .height(40)
                     .withRounded(value: 40)
                     .make(),
-                'Riwayat'
+                'History'
                     .text
                     .textStyle(CustomTextStyle.bodySmall)
                     .color(selectedIndex == 2
@@ -159,7 +159,7 @@ class _CustomBottomNavigationBar extends StatelessWidget {
                               .height(40)
                               .withRounded(value: 40)
                               .make(),
-                          'Pengaturan'
+                          'Settings'
                               .text
                               .textStyle(CustomTextStyle.bodySmall)
                               .color(selectedIndex == 3
@@ -197,7 +197,7 @@ class _CustomBottomNavigationBar extends StatelessWidget {
                     );
                   } else {
                     CustomToast.showToastError(
-                        'Aplikasi Albea ANDON tidak terinstal');
+                        'Albea Andon app is not installed');
                   }
                 },
                 child: VStack(

@@ -42,9 +42,9 @@ class CalendarDialog extends StatelessWidget {
           titleCentered: true,
           headerMargin: EdgeInsets.zero,
           leftChevronMargin: EdgeInsets.zero,
-          leftChevronPadding: EdgeInsets.only(left: 8, bottom: 8),
+          leftChevronPadding: const EdgeInsets.only(left: 8, bottom: 8),
           rightChevronMargin: EdgeInsets.zero,
-          rightChevronPadding: EdgeInsets.only(right: 8, bottom: 8),
+          rightChevronPadding: const EdgeInsets.only(right: 8, bottom: 8),
           leftChevronIcon: const Icon(
             Boxicons.bx_chevron_left,
             size: 18,

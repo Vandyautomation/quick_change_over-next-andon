@@ -45,8 +45,8 @@ class _SubtasksWidget extends StatelessWidget {
                 }
                 if (sub.isEmpty) {
                   return const OnEmptyWidget(
-                    title: 'Pekerjaan kosong',
-                    message: 'Anda tidak memiliki pekerjaan di task ini',
+                    title: 'No jobs available',
+                    message: 'You do not have any jobs assigned for this task',
                   );
                 }
                 return ListView.builder(

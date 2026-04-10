@@ -1,9 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:quick_change_over/repositories/auth_repository.dart';
-import 'dart:convert';
-import 'package:http/http.dart' as http; // Import http library
-import 'package:flutter_flavor/flutter_flavor.dart';
+// Import http library
 
 
 part 'logout_state.dart';

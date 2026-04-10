@@ -119,7 +119,7 @@ class _HomeScreen extends HookWidget {
         child: VStack([
           HStack([
             VStack([
-              'Selamat datang'
+              'Welcome'
                   .text
                   .textStyle(CustomTextStyle.bodySmall)
                   .color(CustomColor.neutral600)
@@ -220,9 +220,9 @@ class _HomeScreen extends HookWidget {
                               if (state.taskList.isEmpty) {
                                 if (!isAdmin) {
                                   return const OnEmptyWidget(
-                                    title: 'Belum terdapat task di hari ini',
+                                    title: 'No tasks available today',
                                     message:
-                                        'Admin belum menambahkan task untuk hari ini, ketuk untuk memuat ulang',
+                                        'Admin has not added any tasks for today, tap to refresh',
                                   ).onTap(() {
                                     cubit.initialLoad(
                                         dateTime: DateTime.now(),
@@ -233,9 +233,9 @@ class _HomeScreen extends HookWidget {
                                     [
                                       const OnEmptyWidget(
                                         title:
-                                            'Belum terdapat task di hari ini',
+                                            'No tasks available today',
                                         message:
-                                            'Anda dapat memulai menambahkan task untuk hari ini, ketuk untuk memuat ulang',
+                                            'You can start adding tasks for today, tap to refresh',
                                       ),
                                       HStack(
                                         [
@@ -245,7 +245,7 @@ class _HomeScreen extends HookWidget {
                                             color: CustomColor.primary,
                                           ),
                                           8.widthBox,
-                                          'Buat task baru'
+                                          'Create new task'
                                               .text
                                               .color(CustomColor.primary)
                                               .textStyle(

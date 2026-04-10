@@ -79,7 +79,7 @@ class _ButtonNotesWidget extends HookWidget {
                         }
                       });
                     },
-                    text: '${isEdit ? 'Edit' : 'Tambah'} catatan',
+                    text: '${isEdit ? 'Edit' : 'Add'} note',
                   );
                 }
               },
@@ -128,7 +128,7 @@ class _NoteFieldWidget extends HookWidget {
       padding:
           EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: VStack([
-        '${isEdit ? 'Edit' : 'Tambah'} Catatan'
+        '${isEdit ? 'Edit' : 'Add'} Note'
             .text
             .textStyle(CustomTextStyle.titleMedium)
             .make(),
@@ -170,12 +170,12 @@ class _NoteFieldWidget extends HookWidget {
         ButtonWidget(
             onPressed: () {
               if (noteC.text.isEmptyOrNull) {
-                CustomToast.showToastError('Catatan tidak boleh kosong');
+                CustomToast.showToastError('Note cannot be empty');
               } else {
                 GoRouter.of(context).pop(noteC.text);
               }
             },
-            text: '${isEdit ? 'Edit' : 'Tambah'} catatan')
+            text: '${isEdit ? 'Edit' : 'Add'} note')
       ]).box.p16.topRounded(value: 16).color(CustomColor.background).make(),
     );
   }

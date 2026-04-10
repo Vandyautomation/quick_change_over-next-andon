@@ -10,7 +10,7 @@ extension CancelTaskStatusX on CancelTaskStatus {
 }
 
 final class CancelTaskState extends Equatable {
-  CancelTaskState({
+  const CancelTaskState({
     this.status = CancelTaskStatus.initial,
   });
 

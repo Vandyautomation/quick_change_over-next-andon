@@ -111,9 +111,9 @@ class _ButtonTaskWidget extends StatelessWidget {
                         context: context,
                         builder: (context) {
                           return BasicDialog(
-                              title: 'Cancel/Batalkan task',
+                              title: 'Cancel/Cancel task',
                               desc:
-                                  'Apakah anda yakin ingin membatalkan task //?',
+                                  'Are you sure you want to cancel this task?',
                               onOk: () {
                                 GoRouter.of(context).pop();
                                 cubit.cancelTask(taskUuid);
@@ -145,14 +145,14 @@ class _ButtonTaskWidget extends StatelessWidget {
                         context: context,
                         builder: (context) {
                           return BasicDialog(
-                              title: 'Hapus task',
-                              desc: 'Apakah anda yakin ingin menghapus task ?',
+                              title: 'Delete task',
+                              desc: 'Are you sure you want to delete this task?',
                               onOk: () {
                                 GoRouter.of(context).pop();
                                 cubit.deleteTask(taskUuid);
                               },
-                              okButtonText: 'Ya',
-                              noButtonText: 'Tidak');
+                              okButtonText: 'Yes',
+                              noButtonText: 'No');
                         });
                   }).expand(),
                 ])
@@ -208,7 +208,7 @@ class _ButtonTaskWidget extends StatelessWidget {
                     //not found
                     if (subtaskList.isNotEmpty) {
                       return const ButtonDisabledWidget(
-                        text: 'Tugas anda telah selesai',
+                        text: 'Your task has been completed',
                       ).p12();
                     } else {
                       return Container();
@@ -308,7 +308,7 @@ class _ButtonTaskWidget extends StatelessWidget {
                       if (isStarted) {
                         if (isEnded) {
                           return const ButtonDisabledWidget(
-                            text: 'Tugas anda telah selesai',
+                            text: 'Your task has been completed',
                           ).p12();
                         } else {
                           return ButtonRedWidget(
@@ -387,7 +387,7 @@ class _ButtonTaskWidget extends StatelessWidget {
                               //15minute before ending set notif
                             );
                           },
-                          text: 'Mulai ${subtask.name}',
+                          text: 'Start ${subtask.name}',
                         ).p12();
                       }
                     } else {
@@ -425,7 +425,7 @@ class _ButtonTaskWidget extends StatelessWidget {
                                 //15minute before ending set notif
                               );
                             },
-                            text: 'Mulai ${subtask.name}',
+                            text: 'Start ${subtask.name}',
                           ).p12();
                         } else {
                           return ButtonRedWidget(
@@ -478,17 +478,17 @@ class _ButtonTaskWidget extends StatelessWidget {
                               Hive.openBox('${boxNotif}isOpen')
                                   .then((value) => value.delete(subtask.id));
                             },
-                            text: 'Akhiri ${subtask.name}',
+                            text: 'End ${subtask.name}',
                           ).p12();
                         }
                       } else {
                         return ButtonDisabledWidget(
-                                text: 'Mulai ${subtask.name}')
+                                text: 'Start ${subtask.name}')
                             .p12();
                       }
                     } else {
                       return const ButtonDisabledWidget(
-                        text: 'Tugas anda telah selesai',
+                        text: 'Your task has been completed',
                       ).p12();
                     }
                   }

@@ -52,7 +52,7 @@ class _EShopFloorScreenState extends State<_EShopFloorScreen>
       CustomToast.showToastSuccess('Resumed');
 
       NfcManager.instance.stopSession();
-      await Future.delayed(Duration(seconds: 1));
+      await Future.delayed(const Duration(seconds: 1));
       // _authenticateUser();
       _startNFCReading(_email);
     }

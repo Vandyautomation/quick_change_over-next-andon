@@ -64,7 +64,7 @@ class _LoginScreen extends HookWidget {
             color: CustomColor.primary,
           ),
           8.widthBox,
-          'QUICK CHANGE OVER & EANDON'
+          'QUICK CHANGE OVER & ANDON'
               .text
               .textStyle(CustomTextStyle.labelLarge.copyWith(
                   color: CustomColor.primary, fontWeight: FontWeight.w900))
@@ -76,12 +76,12 @@ class _LoginScreen extends HookWidget {
         80.heightBox,
         VStack(
           [
-            'Selamat Datang'
+            'Welcome'
                 .text
                 .textStyle(CustomTextStyle.headlineSmall)
                 .make(),
             8.heightBox,
-            'Masukkan NIK dan kata sandi Anda untuk melanjutkan'
+            'Enter your NIK and password to continue'
                 .text
                 .textStyle(CustomTextStyle.bodyMedium)
                 .color(CustomColor.neutral400)
@@ -93,7 +93,7 @@ class _LoginScreen extends HookWidget {
                 onChange: (_) {},
                 textInputType: TextInputType.text,
                 label: 'NIK',
-                hint: 'Masukkan NIK anda'),
+                hint: 'Enter your NIK'),
             32.heightBox,
             BlocConsumer<PasswordCubit, PasswordState>(
               listener: (context, state) {},
@@ -106,8 +106,8 @@ class _LoginScreen extends HookWidget {
                   style: CustomTextStyle.bodyLarge,
                   textAlignVertical: TextAlignVertical.center,
                   decoration: InputDecoration(
-                    labelText: 'Kata sandi',
-                    hintText: 'Masukkan kata sandi',
+                    labelText: 'Password',
+                    hintText: 'Enter your password',
                     hintStyle: CustomTextStyle.bodyLarge
                         .copyWith(color: CustomColor.neutral300),
                     contentPadding: const EdgeInsets.symmetric(
@@ -151,7 +151,7 @@ class _LoginScreen extends HookWidget {
                 listener: (context, state) {
                   if (state.loginStatus.isSuccess) {
                     if (state.user != null) {
-                      CustomToast.showToastSuccess("Success Login");
+                      CustomToast.showToastSuccess("Login successful");
                       print('settmqq');
                       fCubit.setMqtt(
                           uuid: state.user!.uuid,
@@ -163,12 +163,8 @@ class _LoginScreen extends HookWidget {
                     CustomToast.showToastError("Login failed, ${state.response?.statusCode.toString()}");
                     CustomToast.showToastError("Login failed, ${state.response?.message.toString()}");
 
-                    
-
                     print('failed login:');
                     print(state.response.toString());
-                    // CustomToast.showToastError(
-                    //     state.response.toString()); //added this
                   } 
                 },
                 builder: (context, state) {
@@ -191,8 +187,8 @@ class _LoginScreen extends HookWidget {
               future: futureVersion,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return CircularProgressIndicator()
-                      .centered(); // Show a loader while fetching
+                  return const CircularProgressIndicator()
+                      .centered();
                 } else if (snapshot.hasError) {
                   return 'Error loading version'.text.make();
                 } else {

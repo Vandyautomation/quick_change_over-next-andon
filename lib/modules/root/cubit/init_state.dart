@@ -10,7 +10,7 @@ extension InitStatusX on InitStatus {
 }
 
 final class InitState extends Equatable {
-  InitState({
+  const InitState({
     this.status = InitStatus.initial,
   });
 

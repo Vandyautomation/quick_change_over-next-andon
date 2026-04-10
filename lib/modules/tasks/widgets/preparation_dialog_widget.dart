@@ -36,8 +36,8 @@ class _PreparationDialogWidget extends HookWidget {
         case 'mold_checker' || 'mold_checker_premium' || 'mold_checker_lean':
           checkNames = [
             'Cleaning mold',
-            'Cek aksesoris',
-            'Cek Kebocoran cooling'
+            'Check accessories',
+            'Check for cooling leaks'
           ];
           break;
         case 'mekanik_robot' || 'mekanik_robot_premium' || 'mekanik_robot_lean':
@@ -47,7 +47,7 @@ class _PreparationDialogWidget extends HookWidget {
         //  checkNames = ['Material ready', 'Pemanasan bahan'];
         //  break;
         default:
-          checkNames = ['Semua checking selesai'];
+          checkNames = ['All checks completed'];
       }
       cubit.initiate(checkNames: checkNames);
       return;
@@ -59,9 +59,9 @@ class _PreparationDialogWidget extends HookWidget {
           return Container();
         }
         return VStack([
-          'Akhiri $name'.text.textStyle(CustomTextStyle.headlineSmall).make(),
+          'End $name'.text.textStyle(CustomTextStyle.headlineSmall).make(),
           16.heightBox,
-          'Apakah anda yakin sudah menyelesaikan subtask ini?'
+          'Are you sure you have completed this subtask?'
               .text
               .textStyle(CustomTextStyle.bodyMedium)
               .color(CustomColor.neutral500)

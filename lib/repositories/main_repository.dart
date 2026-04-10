@@ -71,7 +71,7 @@ class MainRepository {
   }
 
   /// Create a [AndroidNotificationChannel] for heads up notifications
-  AndroidNotificationChannel androidChannel = AndroidNotificationChannel(
+  AndroidNotificationChannel androidChannel = const AndroidNotificationChannel(
     'high_importance_channel', // id
     'High Importance Notifications', // title
     // 'This channel is used for important notifications.', // description
@@ -88,7 +88,7 @@ class MainRepository {
 
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/quick_change_over');
-    final DarwinInitializationSettings initializationSettingsIOS =
+    const DarwinInitializationSettings initializationSettingsIOS =
         DarwinInitializationSettings();
 
     final InitializationSettings initializationSettings =

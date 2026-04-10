@@ -129,7 +129,7 @@ class _FutureTaskScreen extends HookWidget {
       ),
       body: SafeArea(
         child: VStack([
-          'Task baru'
+          'Next Task'
               .text
               .textStyle(CustomTextStyle.titleMedium)
               .color(CustomColor.text)
@@ -334,9 +334,9 @@ class _FutureTaskScreen extends HookWidget {
                                   if (!isAdmin) {
                                     return const OnEmptyWidget(
                                       title:
-                                          'Belum terdapat task di tanggal tersebut',
+                                          'No tasks available on this date',
                                       message:
-                                          'Admin belum menambahkan task untuk tanggal tersebut',
+                                          'Please check back later or contact your administrator for more information.',
                                     ).onTap(() {
                                       cubit.initialDate(cubit.state.chosenDate);
                                       tCubit.initialLoad(
@@ -348,9 +348,9 @@ class _FutureTaskScreen extends HookWidget {
                                       [
                                         const OnEmptyWidget(
                                           title:
-                                              'Belum terdapat task di tanggal tersebut',
+                                              'No tasks available on this date',
                                           message:
-                                              'Anda dapat memulai menambahkan task untuk tanggal tersebut',
+                                              'Please check back later or contact your administrator for more information.',
                                         ),
                                         HStack(
                                           [

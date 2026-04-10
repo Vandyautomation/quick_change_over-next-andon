@@ -17,12 +17,12 @@ class OnErrorWidget extends StatelessWidget {
           height: 130,
         ),
         12.heightBox,
-        (title ?? 'Maaf terjadi kesalahan')
+        (title ?? 'An error occurred')
             .text
             .textStyle(CustomTextStyle.titleMedium)
             .make(),
         12.heightBox,
-        (message ?? 'Mohon coba beberapa saat lagi')
+        (message ?? 'Please try again later')
             .text
             .textStyle(CustomTextStyle.bodyMedium)
             .make(),

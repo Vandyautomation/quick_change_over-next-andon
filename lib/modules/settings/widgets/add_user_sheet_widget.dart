@@ -143,7 +143,7 @@ class _AddUserSheetWidget extends HookWidget {
         BlocBuilder<AddUserCubit, AddUserState>(
           builder: (context, state) {
             return DropdownButtonFormField(
-              value: (state.role.id == -1) ? null : state.role,
+              initialValue: (state.role.id == -1) ? null : state.role,
               items: roles.map((Role role) {
                 return DropdownMenuItem<Role>(
                   value: role,

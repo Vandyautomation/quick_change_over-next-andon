@@ -370,9 +370,9 @@ class _HistoryScreen extends HookWidget {
                                 default:
                                   if (state.taskList.isEmpty) {
                                     return const OnEmptyWidget(
-                                      title: 'Tidak ada task untuk hari ini',
+                                      title: 'No tasks available on this date',
                                       message:
-                                          'Admin tidak menambahkan task untuk tanggal tersebut',
+                                          'Please check back later or contact your administrator for more information.',
                                     ).onTap(() {
                                       cubit.initialDate(cubit.state.chosenDate);
                                       tCubit.initialLoad(

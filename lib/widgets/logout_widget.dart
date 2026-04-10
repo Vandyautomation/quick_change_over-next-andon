@@ -39,7 +39,7 @@ class LogoutWidget extends StatelessWidget {
         );
       },
       style: MenuStyle(
-        padding: MaterialStateProperty.all<EdgeInsetsGeometry>(
+        padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
           EdgeInsets.zero,
         ),
       ),
@@ -77,7 +77,7 @@ class _LogoutDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<UserCubit>(
       create: (context) => UserCubit(), // Provide InstanceUrlBloc
-      child: _LogoutDialogContent(),
+      child: const _LogoutDialogContent(),
     );
   }
 }
@@ -92,10 +92,10 @@ class _LogoutDialogContent extends StatelessWidget {
         switch (state.logoutStatus) {
           case LogoutStatus.failed:
             CustomToast.showToastError(
-                'Terjadi masalah, mohon coba beberapa saat lagi');
+                'An error occurred, please try again later.');
             break;
           case LogoutStatus.success:
-            CustomToast.showToastSuccess('Berhasil logout');
+            CustomToast.showToastSuccess('Successfully logged out');
             GoRouter.of(context).goNamed('login');
             break;
           default:
@@ -103,7 +103,7 @@ class _LogoutDialogContent extends StatelessWidget {
       },
       child: BasicDialog(
         title: 'Logout',
-        desc: 'Apakah anda yakin ingin keluar?',
+        desc: 'Are you sure you want to logout?',
         onOk: () async {
           final cubit = context.read<UserCubit>();
           await cubit.checkUser();
@@ -111,7 +111,7 @@ class _LogoutDialogContent extends StatelessWidget {
           final email = state.user?.email;
           await context.read<LogoutCubit>().logout(email);
         },
-        okButtonText: 'Ya',
+        okButtonText: 'Yes',
         onCancel: () {
           GoRouter.of(context).pop();
         },

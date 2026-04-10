@@ -143,7 +143,7 @@ class TaskTileWidget extends StatelessWidget {
           .color(CustomColor.neutral500)
           .make(),
       12.heightBox,
-      'Mesin'
+      'Machine'
           .text
           .textStyle(CustomTextStyle.labelLarge)
           .color(CustomColor.neutral500)
@@ -156,7 +156,7 @@ class TaskTileWidget extends StatelessWidget {
       12.heightBox,
       HStack([
         VStack([
-          'Pukul'
+          'Time'
               .text
               .textStyle(CustomTextStyle.labelLarge)
               .color(CustomColor.neutral500)
@@ -170,7 +170,7 @@ class TaskTileWidget extends StatelessWidget {
         (task.startedAt != '')
             ? (task.status == 'finished'
                 ? VStack([
-                    'Catatan waktu'
+                    'Time recorded'
                         .text
                         .textStyle(CustomTextStyle.labelLarge)
                         .color(CustomColor.neutral500)
@@ -183,7 +183,7 @@ class TaskTileWidget extends StatelessWidget {
                         .make(),
                   ]).expand()
                 : VStack([
-                    'Dimulai pukul'
+                    'Started at'
                         .text
                         .textStyle(CustomTextStyle.labelLarge)
                         .color(CustomColor.neutral500)
@@ -248,7 +248,7 @@ class _TaskMenuWidget extends StatelessWidget {
     final List<String> menu = [
       'Edit task',
       'Cancel task',
-      'Hapus task',
+      'Delete task',
     ];
 
     final List<VoidCallback> onTap = [
@@ -263,14 +263,14 @@ class _TaskMenuWidget extends StatelessWidget {
             context: context,
             builder: (context) {
               return BasicDialog(
-                  title: 'Cancel/Batalkan task',
-                  desc: 'Apakah anda yakin ingin membatalkan task $taskName?',
+                  title: 'Cancel task',
+                  desc: 'Are you sure you want to cancel the task $taskName?',
                   onOk: () {
                     GoRouter.of(context).pop();
                     cubit.cancelTask(uuid);
                   },
-                  okButtonText: 'Ya',
-                  noButtonText: 'Tidak');
+                  okButtonText: 'Yes',
+                  noButtonText: 'No');
             });
       },
       () {
@@ -278,14 +278,14 @@ class _TaskMenuWidget extends StatelessWidget {
             context: context,
             builder: (context) {
               return BasicDialog(
-                  title: 'Hapus task',
-                  desc: 'Apakah anda yakin ingin menghapus task $taskName?',
+                  title: 'Delete task',
+                  desc: 'Are you sure you want to delete the task $taskName?',
                   onOk: () {
                     GoRouter.of(context).pop();
                     cubit.deleteTask(uuid);
                   },
-                  okButtonText: 'Ya',
-                  noButtonText: 'Tidak');
+                  okButtonText: 'Yes',
+                  noButtonText: 'No');
             });
       },
     ];
@@ -308,9 +308,9 @@ class _TaskMenuWidget extends StatelessWidget {
       },
       style: MenuStyle(
         backgroundColor:
-            MaterialStateProperty.all<Color>(CustomColor.background),
-        elevation: MaterialStateProperty.all<double>(1),
-        padding: MaterialStateProperty.all<EdgeInsetsGeometry>(
+            WidgetStateProperty.all<Color>(CustomColor.background),
+        elevation: WidgetStateProperty.all<double>(1),
+        padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
           EdgeInsets.zero,
         ),
       ),

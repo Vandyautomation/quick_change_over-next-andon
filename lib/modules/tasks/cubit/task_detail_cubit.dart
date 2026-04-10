@@ -51,7 +51,7 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       }
       emit(state.copyWith(editStatus: TaskEditStatus.success));
       CustomToast.showToastSuccess(
-          'Berhasil ${(state.isSnoozed ? 'mengaktifkan' : 'menonaktifkan')} snoozed');
+          'Berhasil ${(state.isSnoozed ? 'enable' : 'disable')} snoozed');
     } catch (e) {
       emit(state.copyWith(
           editStatus: TaskEditStatus.failed, isSnoozed: !isSnoozed));
@@ -73,7 +73,7 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
 
       if (response.statusCode == 200) {
         emit(state.copyWith(editStatus: TaskEditStatus.success));
-        CustomToast.showToastSuccess('Berhasil menambah catatan');
+        CustomToast.showToastSuccess('Successfully added a note👍');
       } else {
         emit(state.copyWith(editStatus: TaskEditStatus.failed));
       }

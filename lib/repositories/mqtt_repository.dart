@@ -93,7 +93,7 @@ class MqttRepository {
   }
 
   void _startPeriodicRefresh(FlutterBackgroundService service) {
-    Timer.periodic(Duration(minutes: 1), (timer) async {
+    Timer.periodic(const Duration(minutes: 1), (timer) async {
       CustomToast.showToastSuccess('Refreshing service...');
       setMqtt;
     });
@@ -213,7 +213,7 @@ class MqttRepository {
           }
 
           // Wait before retrying
-          await Future.delayed(Duration(seconds: 10)); // Adjust delay as needed
+          await Future.delayed(const Duration(seconds: 10)); // Adjust delay as needed
         }
       }
     };

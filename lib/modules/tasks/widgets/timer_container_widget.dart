@@ -169,9 +169,9 @@ class _TimerContainerWidget extends HookWidget {
               builder: (context) {
                 isOpenBox.put(subtask.id, true);
                 return BasicDialog(
-                  title: 'Pengingat tugas',
+                  title: 'Task reminder',
                   desc:
-                      'Apakah anda dapat menyelesaikan ${subtask.name} ini dalam $additionalTime menit?',
+                      'Are you able to complete ${subtask.name} within $additionalTime minutes?',
                   onOk: () {
                     //yes? notify 10 min later for next person, box remove
                     final date = DateTime.now().add(Duration(
@@ -244,7 +244,7 @@ class _TimerContainerWidget extends HookWidget {
                     isOpenBox.delete(subtask.id);
                     GoRouter.of(context).pop();
                   },
-                  noButtonText: 'Tidak',
+                  noButtonText: 'No',
                 );
               },
             );
@@ -440,7 +440,7 @@ class _TimerContainerWidget extends HookWidget {
         HStack([
           isStarted
               ? HStack([
-                  'Dimulai pukul:'
+                  'Started at:'
                       .text
                       .textStyle(CustomTextStyle.bodySmall)
                       .make(),
@@ -479,7 +479,7 @@ class _TimerContainerWidget extends HookWidget {
                     final secondsStr =
                         (second % 60).floor().toString().padLeft(2, '0');
                     return HStack([
-                      'Selesai dalam:'
+                      'Finished in:'
                           .text
                           .textStyle(CustomTextStyle.bodySmall)
                           .make(),
@@ -498,7 +498,7 @@ class _TimerContainerWidget extends HookWidget {
                         .toString()
                         .padLeft(2, '0');
                     return HStack([
-                      'Melebihi standar waktu:'
+                      'Exceeded standard time:'
                           .text
                           .textStyle(CustomTextStyle.bodySmall)
                           .color(CustomColor.error400)
@@ -512,7 +512,7 @@ class _TimerContainerWidget extends HookWidget {
                     ]).pOnly(bottom: 8);
                   } else if (state is TimerRunComplete) {
                     return HStack([
-                      'Melebihi standar waktu:'
+                      'Exceeded standard time:'
                           .text
                           .textStyle(CustomTextStyle.bodySmall)
                           .color(CustomColor.error400)
